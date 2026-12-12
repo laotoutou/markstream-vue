@@ -19,7 +19,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: '20'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
@@ -29,5 +29,5 @@ jobs:
       - run: pnpm docs:build:ci
       - name: Confirm both generated Playground pages render the reference
         run: |
-          grep -F 'href="https://cloudbrowser.tv/browser-in-browser"' docs/.vitepress/dist/guide/playground.html
-          grep -F 'href="https://cloudbrowser.tv/browser-in-browser"' docs/.vitepress/dist/zh/guide/playground.html
+          grep -qF 'href="https://cloudbrowser.tv/browser-in-browser"' docs/.vitepress/dist/guide/playground.html
+          grep -qF 'href="https://cloudbrowser.tv/browser-in-browser"' docs/.vitepress/dist/zh/guide/playground.html
