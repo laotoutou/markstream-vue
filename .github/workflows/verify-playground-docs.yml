@@ -1,0 +1,33 @@
+name: Verify Playground documentation
+
+on:
+  push:
+    branches:
+      - verify/playground-portable-repro
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm exec vitest run
+      - run: pnpm docs:check-llms
+      - run: pnpm docs:build:ci
+      - name: Confirm both generated Playground pages render the reference
+        run: |
+          grep -F 'href="https://cloudbrowser.tv/browser-in-browser"' docs/.vitepress/dist/guide/playground.html
+          grep -F 'href="https://cloudbrowser.tv/browser-in-browser"' docs/.vitepress/dist/zh/guide/playground.html
